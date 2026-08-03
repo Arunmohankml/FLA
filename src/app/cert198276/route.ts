@@ -5,7 +5,7 @@ import { NextRequest } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const CERT_FILE = "937612731263tgvh1d2we1.pdf";
+const CERT_FILE = "Award winner 2026.pdf";
 
 export async function GET(req: NextRequest) {
   try {
