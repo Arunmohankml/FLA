@@ -441,17 +441,17 @@ export function WhyChooseUs() {
               cardRefs.current[index] = el;
             }}
             data-side={feature.side}
-            className={`absolute z-40 hidden w-[335px] rounded-[30px] border border-white/15 bg-[#0c2847]/92 p-7 text-white shadow-[0_28px_90px_rgba(6,33,61,0.28)] backdrop-blur-xl will-change-transform md:block ${feature.position}`}
+            className={`absolute z-40 hidden w-[335px] rounded-[30px] border border-white/65 bg-white/85 p-7 text-[#0c2847] shadow-[0_28px_80px_rgba(12,40,71,0.18)] backdrop-blur-xl will-change-transform md:block ${feature.position}`}
           >
-            <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white/75">
+            <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF4FF] text-[#1a6fba]">
               {feature.icon}
             </div>
 
-            <h3 className="font-heading text-2xl font-medium leading-[1.15] tracking-[-0.03em] text-white">
+            <h3 className="font-heading text-2xl font-medium leading-[1.15] tracking-[-0.03em] text-[#0c2847]">
               {feature.title}
             </h3>
 
-            <p className="mt-4 text-[15px] leading-7 text-white/68">
+            <p className="mt-4 text-[15px] leading-7 text-[#334155]">
               {feature.desc}
             </p>
           </div>
@@ -465,12 +465,12 @@ export function WhyChooseUs() {
               ref={(el) => {
                 mobileCardRefs.current[index] = el;
               }}
-              className="rounded-[22px] border border-white/15 bg-[#0c2847]/92 p-5 text-white shadow-xl backdrop-blur-xl will-change-transform"
+              className="rounded-[22px] border border-white/65 bg-white/88 p-5 text-[#0c2847] shadow-[0_18px_45px_rgba(12,40,71,0.16)] backdrop-blur-xl will-change-transform"
             >
-              <h3 className="font-heading text-lg font-medium text-white">
+              <h3 className="font-heading text-lg font-medium text-[#0c2847]">
                 {feature.title}
               </h3>
-              <p className="mt-2 text-[15px] leading-7 text-white/70">
+              <p className="mt-2 text-[15px] leading-7 text-[#334155]">
                 {feature.desc}
               </p>
             </div>

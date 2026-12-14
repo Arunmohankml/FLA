@@ -9,6 +9,7 @@ import { useAuth } from "@/components/AuthContext";
 const navItems = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Awards", href: "/awards" },
   { label: "Courses", href: "/courses" },
   { label: "Nursing & IT Jobs", href: "/nursing-it-jobs" },
   { label: "Careers", href: "/careers" },

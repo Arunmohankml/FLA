@@ -2,7 +2,6 @@
 
 import {
   motion,
-  useInView,
   useReducedMotion,
 } from "framer-motion";
 import gsap from "gsap";
@@ -11,57 +10,6 @@ import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const approachCards = [
-  {
-    n: "01",
-    title: "Student-Centered Learning",
-    desc: "Every student. Every goal. Personalized learning paths.",
-    image: "/approachcards-girl-teaching-opt.webp",
-    width: 640,
-    height: 427,
-  },
-  {
-    n: "02",
-    title: "Global Certification",
-    desc: "Structured guidance for internationally recognised exams.",
-    image: "/approachcards-globe-opt.webp",
-    width: 640,
-    height: 960,
-  },
-  {
-    n: "03",
-    title: "Conversation-First Method",
-    desc: "Practical speaking confidence from day one.",
-    image: "/approachcards-conversation-opt.webp",
-    width: 640,
-    height: 427,
-  },
-  {
-    n: "04",
-    title: "Online & Offline Support",
-    desc: "Learn from classroom sessions or live online batches.",
-    image: "/approachcards-sir-opt.webp",
-    width: 640,
-    height: 427,
-  },
-  {
-    n: "05",
-    title: "Certification Focus",
-    desc: "Exam-focused preparation with regular practice.",
-    image: "/approachcards-certificate-opt.webp",
-    width: 640,
-    height: 427,
-  },
-  {
-    n: "06",
-    title: "Modern Methods",
-    desc: "Interactive, structured, and easy to stay consistent with.",
-    image: "/approachcards-microphone-opt.webp",
-    width: 467,
-    height: 350,
-  },
-];
 
 const faculty = [
   {
@@ -116,178 +64,106 @@ const faculty = [
 
 export function ApproachSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const isInView = useInView(sectionRef, { margin: "240px" });
-  const prefersReducedMotion = useReducedMotion();
-  const shouldAnimate = isInView && !prefersReducedMotion;
 
   return (
-    <section ref={sectionRef} className="approach-pattern relative overflow-hidden bg-[#0c2847] py-12 lg:py-20">
+    <section ref={sectionRef} className="approach-pattern relative overflow-hidden bg-[#0c2847] py-14 lg:py-20">
       <div className="page-shell relative z-10">
-        <div className="relative">
-          <div className="relative grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55 }}
-            >
-              <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-white/75 backdrop-blur">
-                Our Approach
-              </span>
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+          >
+            <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-white/75 backdrop-blur">
+              Our Approach
+            </span>
 
-              <h2 className="mt-6 font-heading text-[clamp(2.5rem,5vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.07em] text-white">
-                Our Approach to
-                <br />
-                Teaching
-              </h2>
+            <h2 className="mt-6 font-heading text-[clamp(2.4rem,4.3vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.04em] text-white">
+              Our Approach
+              <br />
+              to Teaching
+            </h2>
 
-              <p className="mt-6 max-w-lg text-[15px] leading-7 text-white/75">
-                We combine structured lessons, practical speaking, certification
-                preparation, and flexible online/offline learning to help every
-                student progress with confidence.
-              </p>
+            <p className="mt-6 max-w-lg text-[15px] leading-7 text-white/75">
+              We combine structured lessons, practical speaking, certification
+              preparation, and flexible online/offline learning to help every
+              student progress with confidence.
+            </p>
 
-              <div className="mt-10 grid max-w-lg grid-cols-2 gap-6">
-                <div className="flex items-center gap-4">
-                  <span className="flex size-14 items-center justify-center rounded-full bg-white/15 text-[#83C9FF] shadow-sm">
-                    12K+
-                  </span>
-                  <p className="text-sm leading-5 text-white/75">
-                    Students
-                    <br />
-                    guided
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-4">
-                  <span className="flex size-14 items-center justify-center rounded-full bg-white/15 text-[#83C9FF] shadow-sm">
-                    8+
-                  </span>
-                  <p className="text-sm leading-5 text-white/75">
-                    Countries
-                    <br />
-                    reached
-                  </p>
-                </div>
+            <div className="mt-10 grid max-w-lg grid-cols-2 gap-6">
+              <div className="flex items-center gap-4">
+                <span className="flex size-14 items-center justify-center rounded-full bg-white/15 text-[#83C9FF] shadow-sm">
+                  12K+
+                </span>
+                <p className="text-sm leading-5 text-white/75">
+                  Students
+                  <br />
+                  guided
+                </p>
               </div>
-            </motion.div>
 
-            <div className="relative min-h-[360px] sm:min-h-[420px]">
-              <motion.img
+              <div className="flex items-center gap-4">
+                <span className="flex size-14 items-center justify-center rounded-full bg-white/15 text-[#83C9FF] shadow-sm">
+                  8+
+                </span>
+                <p className="text-sm leading-5 text-white/75">
+                  Countries
+                  <br />
+                  reached
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="relative h-[320px] overflow-hidden rounded-[24px] shadow-[0_24px_60px_rgba(0,0,0,0.24)] sm:h-[400px]">
+              <Image
                 src="/approachhero1-opt.webp"
                 alt="Student learning language"
-                width={900}
-                height={491}
-                loading="lazy"
-                decoding="async"
-                animate={shouldAnimate ? { y: [0, -14, 0], rotate: [-2, 2, -2] } : { y: 0, rotate: -2 }}
-                transition={{
-                  y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
-                  rotate: { duration: 8, repeat: Infinity, ease: "easeInOut" },
-                }}
-                className="absolute left-[6%] top-0 h-[260px] w-[240px] rounded-[28px] object-cover shadow-[0_30px_80px_rgba(0,0,0,0.16)] will-change-transform sm:left-[10%] sm:h-[330px] sm:w-[330px] lg:h-[390px] lg:w-[390px]"
+                fill
+                sizes="(max-width: 1024px) 50vw, 28vw"
+                className="object-cover"
               />
+            </div>
 
-              <motion.img
-                src="/approachhero2-opt.webp"
-                alt="Online language learning"
-                width={560}
-                height={540}
-                loading="lazy"
-                decoding="async"
-                animate={shouldAnimate ? { y: [0, -10, 0], rotate: [3, 1, 3] } : { y: 0, rotate: 3 }}
-                transition={{
-                  y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
-                  rotate: { duration: 9, repeat: Infinity, ease: "easeInOut" },
-                }}
-                className="absolute right-2 top-4 h-[105px] w-[160px] rounded-[22px] object-cover shadow-[0_24px_60px_rgba(0,0,0,0.12)] will-change-transform sm:right-0 sm:top-2 sm:h-[150px] sm:w-[230px]"
-              />
+            <div className="flex h-[320px] flex-col gap-4 sm:h-[400px]">
+              <div className="relative flex-1 overflow-hidden rounded-[24px] shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
+                <Image
+                  src="/approachhero2-opt.webp"
+                  alt="Online language learning"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 28vw"
+                  className="object-cover"
+                />
+              </div>
 
-              <motion.img
-                src="/approachhero3-opt.webp"
-                alt="Language practice session"
-                width={640}
-                height={427}
-                loading="lazy"
-                decoding="async"
-                animate={shouldAnimate ? { y: [0, 12, 0], rotate: [-3, -1, -3] } : { y: 0, rotate: -3 }}
-                transition={{
-                  y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
-                  rotate: { duration: 10, repeat: Infinity, ease: "easeInOut" },
-                }}
-                className="absolute bottom-12 right-3 h-[115px] w-[170px] rounded-[22px] object-cover shadow-[0_24px_60px_rgba(0,0,0,0.12)] will-change-transform sm:bottom-8 sm:right-6 sm:h-[170px] sm:w-[260px]"
-              />
-
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                animate={shouldAnimate ? { y: [0, -8, 0], rotate: [0, -0.6, 0] } : { y: 0, rotate: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  opacity: { duration: 0.45 },
-                  y: { duration: 5.5, repeat: Infinity, ease: "easeInOut" },
-                  rotate: { duration: 6.5, repeat: Infinity, ease: "easeInOut" },
-                }}
-                className="absolute bottom-12 left-1 max-w-[145px] rounded-[18px] border border-white/70 bg-white/90 p-3 shadow-[0_18px_45px_rgba(0,0,0,0.1)] backdrop-blur-xl will-change-transform sm:bottom-4 sm:left-0 sm:max-w-[260px] sm:rounded-[24px] sm:p-5"
-              >
-                <div className="mb-2 flex size-8 items-center justify-center rounded-full bg-[#EAF4FF] text-sm text-[#0c2847] sm:mb-3 sm:size-10">
-                  ✦
-                </div>
-
-                <h3 className="font-heading text-[15px] font-medium leading-tight text-foreground sm:text-lg">
-                  Student-Centered Learning
-                </h3>
-
-                <p className="mt-2 text-xs leading-5 text-black/75 sm:text-sm sm:leading-6">
-                  Personalised paths for every goal, level, and schedule.
-                </p>
-              </motion.div>
+              <div className="relative flex-1 overflow-hidden rounded-[24px] shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
+                <Image
+                  src="/approachhero3-opt.webp"
+                  alt="Language practice session"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 28vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
+        </div>
 
-          <div className="approach-marquee-fade relative mt-12 overflow-hidden">
-
-            <motion.div
-              className="flex w-max gap-4 pb-4"
-              animate={shouldAnimate ? { x: ["0%", "-50%"] } : { x: "0%" }}
-              transition={{
-                duration: 28,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            >
-              {approachCards.concat(approachCards).map((card, index) => (
-                <div
-                  key={`${card.title}-${index}`}
-                className="group w-[260px] shrink-0 overflow-hidden rounded-[28px] border border-white/10 bg-white/8 p-4 backdrop-blur-xl transition-all duration-500 hover:bg-white/15"
-                >
-                  <div className="relative mb-5 h-36 overflow-hidden rounded-[22px] bg-white/10">
-                    <Image
-                      src={card.image}
-                      alt={card.title}
-                      width={card.width}
-                      height={card.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-
-                  <span className="text-xs font-semibold text-[#83C9FF]">
-                    {card.n}
-                  </span>
-
-                  <h3 className="mt-2 font-heading text-lg font-medium leading-tight text-white">
-                    {card.title}
-                  </h3>
-
-                  <p className="mt-3 text-[15px] leading-7 text-white/70">
-                    {card.desc}
-                  </p>
-                </div>
-              ))}
-            </motion.div>
-          </div>
+        <div className="mx-auto mt-14 max-w-3xl border-t border-white/15 pt-12 text-center">
+          <h3 className="font-heading text-2xl font-medium tracking-[-0.02em] text-white sm:text-3xl">
+            Built Around Every Learner&rsquo;s Goal
+          </h3>
+          <p className="mt-4 text-base leading-7 text-white/80 sm:text-lg">
+            Every program brings together student-centered learning with
+            personalized paths for every goal, a conversation-first method that
+            builds practical speaking confidence from day one, structured
+            guidance for globally recognized certifications through exam-focused
+            preparation and regular practice, flexible classroom and live online
+            support, and modern, interactive teaching methods that make it easy
+            to stay consistent.
+          </p>
         </div>
       </div>
     </section>

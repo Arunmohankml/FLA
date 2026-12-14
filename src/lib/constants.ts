@@ -91,6 +91,7 @@ export const whyChooseUs = [
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Awards", href: "/awards" },
   { label: "Courses", href: "/courses" },
   { label: "Online Courses", href: "/online-language-courses" },
   { label: "Study Abroad", href: "/study-abroad-language-courses" },
@@ -103,6 +104,7 @@ export const navigation = [
 export const footerQuickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
+  { label: "Awards", href: "/awards" },
   { label: "Courses", href: "/courses" },
   { label: "Online Courses", href: "/online-language-courses" },
   { label: "Study Abroad", href: "/study-abroad-language-courses" },
